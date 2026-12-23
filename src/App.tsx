@@ -49,27 +49,42 @@ import { downloadResumePdf } from './utils/downloadResume';
 const SERVICE_CARD_STYLES = [
   {
     surface:
-      'bg-gradient-to-br from-[#EEF2FF] via-[#E5EEFF] to-[#D8E7FF] dark:from-[#16213B] dark:via-[#121B31] dark:to-[#0E1628] border border-[#2563EB]/25 dark:border-sky-400/25',
+      'bg-gradient-to-br from-[#EEF2FF] via-[#E5EEFF] to-[#D8E7FF] dark:from-[#1E293B] dark:via-[#232F46] dark:to-[#0F172A] border border-[#2563EB]/25 dark:border-sky-300/35',
+    sheen:
+      'bg-[linear-gradient(125deg,transparent_20%,rgba(186,230,253,0.08)_46%,rgba(255,255,255,0.12)_50%,rgba(186,230,253,0.05)_55%,transparent_75%)]',
     badge: 'text-[#1D4ED8] dark:text-sky-300',
+    title: 'text-[#0B0F19] dark:text-white',
+    desc: 'text-slate-700 dark:text-slate-100/90',
+    feature: 'text-slate-700 dark:text-slate-100',
     btn: 'bg-[#1D4ED8] hover:bg-[#1E40AF] text-white',
     previewBg:
-      'bg-white/60 border border-white/80 dark:bg-slate-900/55 dark:border-white/10',
+      'bg-white/60 border border-white/80 dark:bg-slate-950/60 dark:border-white/15',
   },
   {
     surface:
-      'bg-gradient-to-br from-[#F5F3FF] via-[#EFEAFE] to-[#E6DEFE] dark:from-[#231942] dark:via-[#1B1433] dark:to-[#130F24] border border-[#7C3AED]/25 dark:border-violet-400/25',
+      'bg-gradient-to-br from-[#F5F3FF] via-[#EFEAFE] to-[#E6DEFE] dark:from-[#2E2142] dark:via-[#362652] dark:to-[#171226] border border-[#7C3AED]/25 dark:border-violet-300/35',
+    sheen:
+      'bg-[linear-gradient(125deg,transparent_20%,rgba(221,214,254,0.08)_46%,rgba(255,255,255,0.12)_50%,rgba(221,214,254,0.05)_55%,transparent_75%)]',
     badge: 'text-[#6D28D9] dark:text-violet-300',
+    title: 'text-[#0B0F19] dark:text-white',
+    desc: 'text-slate-700 dark:text-slate-100/90',
+    feature: 'text-slate-700 dark:text-slate-100',
     btn: 'bg-[#6D28D9] hover:bg-[#5B21B6] text-white',
     previewBg:
-      'bg-white/60 border border-white/80 dark:bg-slate-900/55 dark:border-white/10',
+      'bg-white/60 border border-white/80 dark:bg-slate-950/60 dark:border-white/15',
   },
   {
     surface:
-      'bg-gradient-to-br from-[#ECFDF5] via-[#E0FBF0] to-[#CCF6E6] dark:from-[#0F2C26] dark:via-[#0D231F] dark:to-[#091816] border border-[#059669]/25 dark:border-emerald-400/25',
+      'bg-gradient-to-br from-[#ECFDF5] via-[#E0FBF0] to-[#CCF6E6] dark:from-[#1A332A] dark:via-[#224237] dark:to-[#0F1F1A] border border-[#059669]/25 dark:border-emerald-300/35',
+    sheen:
+      'bg-[linear-gradient(125deg,transparent_20%,rgba(167,243,208,0.08)_46%,rgba(255,255,255,0.12)_50%,rgba(167,243,208,0.05)_55%,transparent_75%)]',
     badge: 'text-[#047857] dark:text-emerald-300',
+    title: 'text-[#0B0F19] dark:text-white',
+    desc: 'text-slate-700 dark:text-slate-100/90',
+    feature: 'text-slate-700 dark:text-slate-100',
     btn: 'bg-[#047857] hover:bg-[#065F46] text-white',
     previewBg:
-      'bg-white/60 border border-white/80 dark:bg-slate-900/55 dark:border-white/10',
+      'bg-white/60 border border-white/80 dark:bg-slate-950/60 dark:border-white/15',
   },
 ];
 
@@ -333,47 +348,60 @@ export default function App() {
                         >
                           <TiltCard intensity={8} className="h-full">
                             <article
-                              className={`h-full rounded-2xl p-4 shadow-[0_16px_36px_rgba(11,15,25,0.14)] flex flex-col justify-between backdrop-blur-sm ${style.surface}`}
+                              className={`relative h-full overflow-hidden rounded-2xl p-4 shadow-[0_16px_36px_rgba(11,15,25,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_16px_36px_rgba(0,0,0,0.45)] flex flex-col justify-between backdrop-blur-sm dark:backdrop-blur-xl ${style.surface}`}
                             >
-                              <div>
-                                <div className={`rounded-xl p-2.5 mb-3 ${style.previewBg}`}>
-                                  <ServiceHeroPreview variant={previewVariant} />
+                              <div
+                                aria-hidden="true"
+                                className={`pointer-events-none absolute inset-0 z-0 opacity-0 dark:opacity-100 ${style.sheen}`}
+                              />
+                              <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 z-0 hidden bg-gradient-to-b from-slate-950/15 via-slate-950/35 to-slate-950/55 dark:block"
+                              />
+
+                              <div className="relative z-10 flex h-full flex-col justify-between">
+                                <div>
+                                  <div className={`rounded-xl p-2.5 mb-3 ${style.previewBg}`}>
+                                    <ServiceHeroPreview variant={previewVariant} />
+                                  </div>
+
+                                  <h3 className={`font-display text-lg font-bold leading-tight dark:text-xl dark:tracking-tight dark:drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] ${style.title}`}>
+                                    {svc.title}
+                                  </h3>
+                                  <p className={`mt-1.5 text-xs leading-relaxed line-clamp-3 dark:mt-2 dark:text-sm dark:drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] ${style.desc}`}>
+                                    {svc.tagline}
+                                  </p>
+
+                                  <ul className="mt-3 space-y-1 text-[11px] dark:mt-4 dark:space-y-2 dark:text-sm">
+                                    {svc.deliverables.slice(0, 2).map((item) => (
+                                      <li key={item} className={`flex items-start gap-1.5 dark:gap-2 ${style.feature}`}>
+                                        <Check className={`mt-0.5 h-3 w-3 shrink-0 dark:h-4 dark:w-4 ${style.badge}`} />
+                                        <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]">
+                                          {item}
+                                        </span>
+                                      </li>
+                                    ))}
+                                  </ul>
                                 </div>
 
-                                <h3 className="font-display font-bold text-lg text-[#0B0F19] dark:text-white leading-tight">
-                                  {svc.title}
-                                </h3>
-                                <p className="mt-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed line-clamp-3">
-                                  {svc.tagline}
-                                </p>
-
-                                <ul className="mt-3 space-y-1 text-[11px] text-slate-700 dark:text-slate-300">
-                                  {svc.deliverables.slice(0, 2).map((d) => (
-                                    <li key={d} className="flex items-start gap-1.5">
-                                      <Check className={`w-3 h-3 shrink-0 mt-0.5 ${style.badge}`} />
-                                      <span className="leading-snug">{d}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-
-                              <div className="mt-4 flex flex-wrap items-center gap-1.5">
-                                <button
-                                  type="button"
-                                  onClick={() => openContactModal('inquiry', svc.title)}
-                                  className={`px-3.5 py-1.5 rounded-full text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${style.btn}`}
-                                >
-                                  Inquire
-                                </button>
-                                <a
-                                  href={buildWhatsAppUrl(svc.whatsappMessage)}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#16A34A] text-white text-[11px] font-semibold hover:bg-[#15803D] transition-colors whitespace-nowrap"
-                                >
-                                  <WhatsAppLogo className="w-4 h-4" />
-                                  Chat
-                                </a>
+                                <div className="mt-4 flex flex-wrap items-center gap-1.5 dark:mt-5 dark:gap-2">
+                                  <button
+                                    type="button"
+                                    onClick={() => openContactModal('inquiry', svc.title)}
+                                    className={`rounded-full px-3.5 py-1.5 text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer dark:px-4 dark:py-2 dark:text-sm dark:font-medium ${style.btn}`}
+                                  >
+                                    Inquire
+                                  </button>
+                                  <a
+                                    href={buildWhatsAppUrl(svc.whatsappMessage)}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex items-center gap-1 rounded-full bg-[#16A34A] px-3 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#15803D] whitespace-nowrap dark:px-4 dark:py-2 dark:text-sm dark:font-medium"
+                                  >
+                                    <WhatsAppLogo className="h-4 w-4" />
+                                    Chat
+                                  </a>
+                                </div>
                               </div>
                             </article>
                           </TiltCard>
@@ -415,7 +443,7 @@ export default function App() {
                 {[...allSkillsRow1, ...allSkillsRow1].map((item, idx) => (
                   <div
                     key={`m1-${item.name}-${idx}`}
-                    className="group shrink-0 w-[205px] sm:w-[235px] rounded-2xl bg-white dark:bg-[#16181E] border border-black/6 dark:border-white/10 p-3 flex items-center gap-3 hover:-translate-y-1 hover:border-[#1C2BFF]/45 transition-all"
+                    className="dark-glass-card group shrink-0 w-[205px] sm:w-[235px] rounded-2xl bg-white dark:bg-[#16181E] border border-black/6 dark:border-white/10 p-3 flex items-center gap-3 hover:-translate-y-1 hover:border-[#1C2BFF]/45 transition-all"
                   >
                     <TechIcon iconKey={item.iconKey} />
                     <div className="min-w-0">
@@ -434,7 +462,7 @@ export default function App() {
                 {[...allSkillsRow2, ...allSkillsRow2].map((item, idx) => (
                   <div
                     key={`m2-${item.name}-${idx}`}
-                    className="group shrink-0 w-[205px] sm:w-[235px] rounded-2xl bg-white dark:bg-[#16181E] border border-black/6 dark:border-white/10 p-3 flex items-center gap-3 hover:-translate-y-1 hover:border-[#1C2BFF]/45 transition-all"
+                    className="dark-glass-card group shrink-0 w-[205px] sm:w-[235px] rounded-2xl bg-white dark:bg-[#16181E] border border-black/6 dark:border-white/10 p-3 flex items-center gap-3 hover:-translate-y-1 hover:border-[#1C2BFF]/45 transition-all"
                   >
                     <TechIcon iconKey={item.iconKey} />
                     <div className="min-w-0">
@@ -481,7 +509,7 @@ export default function App() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.35, delay: idx * 0.05 }}
-                  className="group text-left cursor-pointer relative overflow-hidden rounded-2xl bg-white dark:bg-[#14171F] border border-slate-200/90 dark:border-white/10 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-[#1C2BFF]/40 dark:hover:border-sky-400/40 hover:shadow-[0_18px_40px_-14px_rgba(28,43,255,0.16)] dark:hover:shadow-[0_18px_40px_-14px_rgba(56,189,248,0.15)]"
+                  className="dark-glass-card group text-left cursor-pointer relative overflow-hidden rounded-2xl bg-white dark:bg-[#14171F] border border-slate-200/90 dark:border-white/10 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-[#1C2BFF]/40 dark:hover:border-sky-400/40 hover:shadow-[0_18px_40px_-14px_rgba(28,43,255,0.16)] dark:hover:shadow-[0_18px_40px_-14px_rgba(56,189,248,0.15)]"
                 >
                   {/* Subtle top accent bar revealed on hover */}
                   <span
@@ -565,7 +593,7 @@ export default function App() {
                     onClick={() => setSelectedProject(PROJECTS[0])}
                     className="group w-full h-full rounded-2xl bg-white dark:bg-[#1E2430] border border-blue-200/80 dark:border-blue-400/20 hover:border-blue-400/70 p-2 shadow-sm hover:shadow-xl transition-all cursor-pointer text-left"
                   >
-                    <div className="relative h-full min-h-[268px] proj-cut-tr rounded-xl bg-gradient-to-br from-[#EFF6FF] via-[#E4EEFF] to-[#DBEAFE] dark:from-[#16233D] dark:via-[#141F35] dark:to-[#111A2C] p-5 sm:p-7 flex flex-col justify-between text-[#0B0F19] dark:text-white overflow-hidden">
+                    <div className="dark-glass-card relative h-full min-h-[268px] proj-cut-tr rounded-xl bg-gradient-to-br from-[#EFF6FF] via-[#E4EEFF] to-[#DBEAFE] dark:from-[#16233D] dark:via-[#141F35] dark:to-[#111A2C] p-5 sm:p-7 flex flex-col justify-between text-[#0B0F19] dark:text-white overflow-hidden">
                       <div className="relative z-10 max-w-md pr-12">
                         <div className="font-mono text-xs font-medium text-[#1D4ED8] dark:text-sky-300 mb-1.5">
                           {PROJECTS[0].category} · {PROJECTS[0].period}
@@ -602,7 +630,7 @@ export default function App() {
                     onClick={() => setSelectedProject(PROJECTS[1])}
                     className="group w-full h-full rounded-2xl bg-white dark:bg-[#1E2430] border border-teal-200/80 dark:border-teal-400/20 hover:border-teal-400/70 p-2 shadow-sm hover:shadow-xl transition-all cursor-pointer text-left"
                   >
-                    <div className="relative h-full min-h-[268px] proj-cut-bl rounded-xl bg-gradient-to-br from-[#F0FDFA] via-[#E2FAF5] to-[#CCFBF1] dark:from-[#102928] dark:via-[#0F2323] dark:to-[#0C1C1D] p-5 sm:p-7 flex flex-col justify-between text-[#0B0F19] dark:text-white overflow-hidden">
+                    <div className="dark-glass-card relative h-full min-h-[268px] proj-cut-bl rounded-xl bg-gradient-to-br from-[#F0FDFA] via-[#E2FAF5] to-[#CCFBF1] dark:from-[#102928] dark:via-[#0F2323] dark:to-[#0C1C1D] p-5 sm:p-7 flex flex-col justify-between text-[#0B0F19] dark:text-white overflow-hidden">
                       <div className="relative z-10">
                         <div className="font-mono text-xs font-medium text-[#0F766E] dark:text-teal-300 mb-1.5">
                           {PROJECTS[1].category} · {PROJECTS[1].period}
@@ -639,7 +667,7 @@ export default function App() {
                     onClick={() => setSelectedProject(PROJECTS[2])}
                     className="group w-full h-full rounded-2xl bg-white dark:bg-[#1E2430] border border-sky-200/80 dark:border-sky-400/20 hover:border-sky-400/70 p-2 shadow-sm hover:shadow-xl transition-all cursor-pointer text-left"
                   >
-                    <div className="relative h-full min-h-[268px] proj-cut-br rounded-xl bg-gradient-to-br from-[#F0F9FF] via-[#E5F4FE] to-[#E0F2FE] dark:from-[#122638] dark:via-[#102030] dark:to-[#0D1A26] p-5 sm:p-6 flex flex-col justify-between text-[#0B0F19] dark:text-white overflow-hidden">
+                    <div className="dark-glass-card relative h-full min-h-[268px] proj-cut-br rounded-xl bg-gradient-to-br from-[#F0F9FF] via-[#E5F4FE] to-[#E0F2FE] dark:from-[#122638] dark:via-[#102030] dark:to-[#0D1A26] p-5 sm:p-6 flex flex-col justify-between text-[#0B0F19] dark:text-white overflow-hidden">
                       <div className="relative z-10">
                         <div className="font-mono text-xs font-medium text-[#0369A1] dark:text-sky-300 mb-1.5">
                           {PROJECTS[2].category}
@@ -672,7 +700,7 @@ export default function App() {
                     href="#services"
                     className="group block w-full h-full rounded-2xl bg-white dark:bg-[#1E2430] border border-indigo-200/80 dark:border-indigo-400/20 hover:border-indigo-400/70 p-2 shadow-sm hover:shadow-xl transition-all text-left"
                   >
-                    <div className="relative h-full min-h-[268px] proj-cut-tl rounded-xl bg-gradient-to-br from-[#EEF2FF] via-[#E8EAFE] to-[#E0E7FF] dark:from-[#1D1D3B] dark:via-[#181831] dark:to-[#131426] p-5 sm:p-6 flex flex-col justify-between text-[#0B0F19] dark:text-white overflow-hidden">
+                    <div className="dark-glass-card relative h-full min-h-[268px] proj-cut-tl rounded-xl bg-gradient-to-br from-[#EEF2FF] via-[#E8EAFE] to-[#E0E7FF] dark:from-[#1D1D3B] dark:via-[#181831] dark:to-[#131426] p-5 sm:p-6 flex flex-col justify-between text-[#0B0F19] dark:text-white overflow-hidden">
                       <div className="relative z-10 pl-7">
                         <div className="font-mono text-xs font-medium text-[#4338CA] dark:text-indigo-300 mb-1.5">
                           AI Service
@@ -705,7 +733,7 @@ export default function App() {
                     href="#stack"
                     className="group block w-full h-full rounded-2xl bg-white dark:bg-[#1E2430] border border-slate-200/90 dark:border-slate-500/25 hover:border-slate-400/80 p-2 shadow-sm hover:shadow-xl transition-all text-left"
                   >
-                    <div className="relative h-full min-h-[268px] proj-cut-chamfer rounded-xl bg-gradient-to-br from-[#F1F5F9] via-[#EAEFF5] to-[#E2E8F0] dark:from-[#1E2532] dark:via-[#19202B] dark:to-[#151B25] p-5 sm:p-6 flex flex-col justify-between text-[#0B0F19] dark:text-white overflow-hidden">
+                    <div className="dark-glass-card relative h-full min-h-[268px] proj-cut-chamfer rounded-xl bg-gradient-to-br from-[#F1F5F9] via-[#EAEFF5] to-[#E2E8F0] dark:from-[#1E2532] dark:via-[#19202B] dark:to-[#151B25] p-5 sm:p-6 flex flex-col justify-between text-[#0B0F19] dark:text-white overflow-hidden">
                       <div className="relative z-10 pr-8">
                         <div className="font-mono text-xs font-medium text-slate-600 dark:text-sky-300 mb-1.5">
                           Internship · 2026
@@ -758,7 +786,7 @@ export default function App() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.35 }}
-                  className="group rounded-2xl bg-gradient-to-br from-[#EFF6FF] to-white dark:from-[#152036] dark:to-[#131926] border border-blue-200/80 dark:border-blue-400/20 hover:border-blue-400/60 hover:shadow-lg p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+                  className="dark-glass-card group rounded-2xl bg-gradient-to-br from-[#EFF6FF] to-white dark:from-[#152036] dark:to-[#131926] border border-blue-200/80 dark:border-blue-400/20 hover:border-blue-400/60 hover:shadow-lg p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <div className="w-11 h-11 rounded-xl bg-blue-600/10 dark:bg-sky-500/20 text-[#1D4ED8] dark:text-sky-300 flex items-center justify-center">
@@ -783,7 +811,7 @@ export default function App() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.35, delay: 0.06 }}
-                  className="group rounded-2xl bg-gradient-to-br from-[#ECFDF5] to-white dark:from-[#102924] dark:to-[#111E1D] border border-emerald-200/80 dark:border-emerald-400/20 hover:border-emerald-400/60 hover:shadow-lg p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+                  className="dark-glass-card group rounded-2xl bg-gradient-to-br from-[#ECFDF5] to-white dark:from-[#102924] dark:to-[#111E1D] border border-emerald-200/80 dark:border-emerald-400/20 hover:border-emerald-400/60 hover:shadow-lg p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <div className="w-11 h-11 rounded-xl bg-emerald-600/10 dark:bg-emerald-500/20 text-[#047857] dark:text-emerald-300 flex items-center justify-center">
@@ -811,7 +839,7 @@ export default function App() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.35, delay: 0.12 }}
-                  className="group rounded-2xl bg-gradient-to-br from-[#F5F3FF] to-white dark:from-[#1F1735] dark:to-[#161425] border border-violet-200/80 dark:border-violet-400/20 hover:border-violet-400/60 hover:shadow-lg p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+                  className="dark-glass-card group rounded-2xl bg-gradient-to-br from-[#F5F3FF] to-white dark:from-[#1F1735] dark:to-[#161425] border border-violet-200/80 dark:border-violet-400/20 hover:border-violet-400/60 hover:shadow-lg p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <div className="w-11 h-11 rounded-xl bg-violet-600/10 dark:bg-violet-500/20 text-[#6D28D9] dark:text-violet-300 flex items-center justify-center">
@@ -862,7 +890,7 @@ export default function App() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.15 }}
                       transition={{ duration: 0.35, delay: idx * 0.04 }}
-                      className={`group rounded-2xl bg-gradient-to-br border shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 p-6 sm:p-7 flex flex-col ${cardTint}`}
+                      className={`dark-glass-card group rounded-2xl bg-gradient-to-br border shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 p-6 sm:p-7 flex flex-col ${cardTint}`}
                     >
                       <div className="flex items-center justify-between mb-5">
                         <h3 className="font-display text-xl font-bold text-[#0B0F19] dark:text-white">
@@ -876,7 +904,7 @@ export default function App() {
                         {category.items.map((skill) => (
                           <div
                             key={skill.name}
-                            className="flex items-center gap-3 rounded-xl bg-white dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 px-3 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-[#1C2BFF]/35 transition-colors min-w-0"
+                            className="dark-glass-card flex items-center gap-3 rounded-xl bg-white dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 px-3 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-[#1C2BFF]/35 transition-colors min-w-0"
                           >
                             <div className="w-10 h-10 rounded-lg bg-[#F5F7FC] dark:bg-white flex items-center justify-center shrink-0 border border-slate-200/70 dark:border-transparent">
                               <TechLogoMark iconKey={skill.iconKey} className="w-6 h-6" />
@@ -898,7 +926,7 @@ export default function App() {
               </div>
 
               <div className="mt-10 pt-8 border-t border-slate-300/70 dark:border-white/10 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-                <div className="rounded-2xl bg-white/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 p-6">
+                <div className="dark-glass-card rounded-2xl bg-white/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 p-6">
                   <h4 className="font-display font-bold text-base text-[#0B0F19] dark:text-white mb-3">
                     Internship Highlights — {EXPERIENCE[0].company}
                   </h4>
@@ -911,7 +939,7 @@ export default function App() {
                     ))}
                   </ul>
                 </div>
-                <div className="rounded-2xl bg-white/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 p-6">
+                <div className="dark-glass-card rounded-2xl bg-white/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 p-6">
                   <h4 className="font-display font-bold text-base text-[#0B0F19] dark:text-white mb-3">
                     Certifications &amp; Highlights
                   </h4>
@@ -945,7 +973,7 @@ export default function App() {
             <div className="max-w-[1360px] mx-auto px-5 sm:px-8 space-y-12">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Direct Contact Card (Bright, Airy, Color-Tinted Developer Card) */}
-                <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#EEF2FF] via-[#F0F9FF] to-[#ECFDF5] dark:from-[#151D31] dark:via-[#122030] dark:to-[#112420] border border-blue-200/80 dark:border-white/10 text-[#0B0F19] dark:text-white p-7 sm:p-8 flex flex-col justify-between shadow-xs">
+                <div className="dark-glass-card lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#EEF2FF] via-[#F0F9FF] to-[#ECFDF5] dark:from-[#151D31] dark:via-[#122030] dark:to-[#112420] border border-blue-200/80 dark:border-white/10 text-[#0B0F19] dark:text-white p-7 sm:p-8 flex flex-col justify-between shadow-xs">
                   <div>
                     <div className="flex items-center gap-3 mb-5">
                       <div className="relative">
@@ -1037,7 +1065,7 @@ export default function App() {
                 </div>
 
                 {/* Single Clean Action Card Opening the Unified Inquiry / Call Modal */}
-                <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#141720] border border-slate-200/90 dark:border-white/10 p-7 sm:p-9 shadow-sm flex flex-col justify-between">
+                <div className="dark-glass-card lg:col-span-7 rounded-2xl bg-white dark:bg-[#141720] border border-slate-200/90 dark:border-white/10 p-7 sm:p-9 shadow-sm flex flex-col justify-between">
                   <div>
                     <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#1C2BFF] dark:text-sky-400 mb-2">
                       Project Inquiry &amp; Discovery Call
