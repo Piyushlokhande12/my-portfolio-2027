@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-serif-accent: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-accent: #1c2bff;
+  --color-accent-hover: #1421d9;
+  --color-whatsapp: #16a34a;
+  --color-ink: #0b0f19;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .serif-accent {
+    font-family: var(--font-display);
+    font-style: normal;
+    font-weight: 700;
+    color: #1c2bff;
+  }
+
+  .dark .serif-accent {
+    color: #38bdf8;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1c2bff;
+    outline-offset: 2px;
+  }
+}
+
+/* Signature chamfered cut-corner polygons inspired by the reference cards */
+.chamfer-card {
+  clip-path: polygon(
+    22px 0,
+    100% 0,
+    100% calc(100% - 22px),
+    calc(100% - 22px) 100%,
+    0 100%,
+    0 22px
+  );
+}
+
+.chamfer-banner {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 36px) 0,
+    100% 36px,
+    100% 100%,
+    36px 100%,
+    0 calc(100% - 36px)
+  );
+}
+
+/* Full-color geometric cut shapes — small crisp white cutouts against vibrant developer gradients */
+.proj-cut-tr {
+  clip-path: polygon(0 0, calc(100% - 56px) 0, 100% 56px, 100% 100%, 0 100%);
+}
+
+.proj-cut-br {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 52px), calc(100% - 52px) 100%, 0 100%);
+}
+
+.proj-cut-bl {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 54px 100%, 0 calc(100% - 54px));
+}
+
+.proj-cut-tl {
+  clip-path: polygon(54px 0, 100% 0, 100% 100%, 0 100%, 0 54px);
+}
+
+.proj-cut-chamfer {
+  clip-path: polygon(0 0, calc(100% - 42px) 0, 100% 42px, 100% 100%, 42px 100%, 0 calc(100% - 42px));
+}
+
+/* Smooth kinetic scroll-linked gradient text */
+.hero-scroll-gradient {
+  background-image: linear-gradient(
+    90deg,
+    #1c2bff 0%,
+    #4f46e5 32%,
+    #0ea5e9 65%,
+    #1c2bff 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .hero-scroll-gradient {
+  background-image: linear-gradient(
+    90deg,
+    #38bdf8 0%,
+    #818cf8 35%,
+    #34d399 70%,
+    #38bdf8 100%
+  );
+}
+
+/* Opposing marquee animations */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 38s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
