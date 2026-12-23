@@ -1,4 +1,4 @@
-# Piyush Kumar Lokhande — Developer Portfolio
+# Piyush Lokhande — Developer Portfolio
 
 [![Live Demo](https://img.shields.io/badge/Live-Demo-00C7B7?style=for-the-badge&logo=vercel&logoColor=white)](https://piyush-lokhande.vercel.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-Piyushlokhande12-181717?style=for-the-badge&logo=github)](https://github.com/Piyushlokhande12)
